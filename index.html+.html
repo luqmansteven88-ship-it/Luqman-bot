@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUQMAN MD CENTER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg1:#e6ecff;--bg2:#f1e3ff;--tx:#10163a;--mut:#56628f;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--sh:rgba(50,60,140,.2);--a:#3d7bff;--b:#9b5cff;--ok:#12b76a;--bad:#f0476a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#080d2a;--bg2:#1a0d38;--tx:#eef1ff;--mut:#a0abd8;--glass:rgba(255,255,255,.09);--edge:rgba(255,255,255,.2);--sh:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg1:#080d2a;--bg2:#1a0d38;--tx:#eef1ff;--mut:#a0abd8;--glass:rgba(255,255,255,.09);--edge:rgba(255,255,255,.2);--sh:rgba(0,0,0,.5)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font:500 15px/1.5 Outfit,system-ui,sans-serif;color:var(--tx);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+.bg i{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;z-index:-1;animation:fl 20s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vmax;height:46vmax;background:var(--a);top:-12vmax;left:-10vmax}
+.bg i:nth-child(2){width:46vmax;height:46vmax;background:var(--b);bottom:-14vmax;right:-12vmax;animation-delay:-7s}
+.bg i:nth-child(3){width:28vmax;height:28vmax;background:#19c3d6;top:38%;left:42%;opacity:.3;animation-delay:-12s}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.glass{background:linear-gradient(145deg,var(--glass),rgba(255,255,255,.03));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--edge);box-shadow:0 12px 32px var(--sh),inset 0 1px 0 rgba(255,255,255,.45)}
+.top{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);width:min(94vw,640px);display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border-radius:999px;z-index:5;view-transition-name:top}
+.top b{font-weight:800;letter-spacing:.01em}
+.top div{display:flex;gap:8px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.12);color:var(--tx);font:700 15px Outfit,system-ui;cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.ib:active{transform:scale(.86)}
+main{max-width:680px;margin:0 auto;padding:84px 14px 130px}
+main.in{animation:in .5s cubic-bezier(.2,.9,.3,1.1) both}
+.card{border-radius:26px;padding:18px;margin-bottom:14px}
+.hero{border-radius:34px;padding:22px}
+h1{font-size:31px;line-height:1.1;margin:.15em 0 .3em;font-weight:800}
+h2{font-size:18px;margin:0 0 8px;font-weight:700}
+p{margin:.4em 0}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid .card{margin:0}
+.big{font-size:28px;font-weight:800;line-height:1.1}
+.btn{position:relative;overflow:hidden;border:0;color:#fff;font:600 15px Outfit,system-ui;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 22px rgba(80,100,255,.4),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.12);transition:transform .45s cubic-bezier(.34,1.56,.64,1);cursor:pointer;text-decoration:none;display:inline-block}
+.btn::before{content:"";position:absolute;inset:1px 8% auto;height:46%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0))}
+.btn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.55),transparent 55%);opacity:0;transition:opacity .35s}
+.btn:active{transform:scale(.93)}.btn:active::after{opacity:1}
+.btn.g{background:linear-gradient(145deg,var(--glass),rgba(255,255,255,.05));color:var(--tx);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.g::before{display:none}
+input,textarea{width:100%;padding:13px 16px;border-radius:18px;border:1px solid var(--edge);background:rgba(255,255,255,.1);color:var(--tx);font:500 15px Outfit,system-ui;outline:0;transition:box-shadow .3s}
+input:focus,textarea:focus{box-shadow:0 0 0 3px rgba(61,123,255,.45)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.row{display:flex;gap:12px;align-items:center;padding:9px 0;color:inherit;text-decoration:none}
+.ic{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.16);font-size:20px;font-weight:400;flex:none}
+.lk{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}.lk:active{transform:scale(.97)}
+.dot{width:12px;height:12px;border-radius:50%;background:#8a93b8;flex:none}
+.dot.online{background:var(--ok);box-shadow:0 0 12px var(--ok)}.dot.dead{background:var(--bad);box-shadow:0 0 12px var(--bad)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.strip span{border-radius:16px;padding:10px 0;text-align:center;font-size:12px;border:1px solid var(--edge);background:rgba(255,255,255,.1)}
+.strip .dot{display:block;margin:0 auto 6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--edge);background:rgba(255,255,255,.1);color:var(--tx);font:500 13px Outfit,system-ui;cursor:pointer;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.chip:active{transform:scale(.92)}
+.chip.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.cmd{display:inline-block;margin:4px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid var(--edge);font-size:13px}
+.code{font:800 36px Outfit,system-ui;letter-spacing:.12em;text-align:center;margin:16px 0 6px}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(240,71,106,.18);color:var(--bad);font-size:12px;font-weight:700}
+.load{height:6px;margin:18px 0;border-radius:99px;background:linear-gradient(90deg,transparent,var(--a),var(--b),transparent) 0 0/200% 100%;animation:sh 1s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.av{width:84px;height:84px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:800 28px Outfit,system-ui;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 30px rgba(80,100,255,.45),inset 0 2px 0 rgba(255,255,255,.5)}
+.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}
+.note{padding:10px 0;border-top:1px solid var(--edge)}
+.sw{position:relative;width:52px;height:30px;border-radius:99px;border:0;background:rgba(120,130,170,.4);transition:background .3s;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.sw.on{background:var(--ok)}.sw.on::after{transform:translateX(22px)}
+.dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);width:min(94vw,440px);display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:32px;z-index:5;view-transition-name:dock}
+.dock a{position:relative;z-index:1;text-align:center;padding:8px 0 6px;color:var(--mut);text-decoration:none;font-size:11px;transition:color .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.dock a b{display:block;font-size:20px;font-weight:400;line-height:1.3}
+.dock a.on{color:var(--tx)}.dock a:active{transform:scale(.88)}
+.pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px var(--sh);transition:transform .6s cubic-bezier(.34,1.4,.5,1),opacity .3s}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translate(-50%,20px) scale(.95);opacity:0;pointer-events:none;padding:11px 18px;border-radius:99px;z-index:6;transition:all .45s cubic-bezier(.34,1.56,.64,1);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(10px)}}
+@keyframes out{to{opacity:0;transform:scale(.96);filter:blur(8px)}}
+::view-transition-old(root){animation:out .25s ease both}
+::view-transition-new(root){animation:in .5s cubic-bezier(.2,.9,.3,1.1) both}
+::view-transition-group(top),::view-transition-group(dock){animation-duration:0s}
+@media(prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+.bad{color:var(--bad)}
+.dot.pairing,.dot.connecting,.dot.replaced{background:#f5a524;box-shadow:0 0 12px #f5a524}
+.set{margin-top:8px}.set:empty{display:none}
+.tabs{display:flex;gap:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="glass top"><b>💠 LUQMAN MD CENTER</b><div><button class="ib" id="th" aria-label="Badili mwonekano">◐</button><button class="ib" id="me" aria-label="Akaunti">👤</button></div></header>
+<main id="app"></main>
+<nav class="glass dock" aria-label="Menu kuu"><span class="pill"></span>
+<a href="#home" data-r="home"><b>🏠</b>Home</a><a href="#pair" data-r="pair"><b>🔗</b>Pair</a><a href="#commands" data-r="commands"><b>🧩</b>Cmds</a><a href="#panel" data-r="panel"><b>🎛️</b>Panel</a><a href="#dev" data-r="dev"><b>👤</b>Dev</a></nav>
+<div class="glass toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SOC=[['✈️','Telegram','@luqmansteven','https://t.me/luqmansteven'],['📸','Instagram','@luqman.sj7','https://instagram.com/luqman.sj7'],['💬','WhatsApp','+255 678 716 839','https://wa.me/255678716839'],['👥','Facebook','luqmansteven','https://facebook.com/luqmansteven'],['✖️','X','@Luqmansteven','https://x.com/Luqmansteven'],['🎵','TikTok','@luqman.sj','https://www.tiktok.com/@luqman.sj'],['🧵','Threads','@luqman.sj7','https://www.threads.com/@luqman.sj7'],['▶️','YouTube','@luqmansteven','https://www.youtube.com/@luqmansteven']];
+const ST={online:'Inafanya kazi',pairing:'Inasubiri code',connecting:'Inaunganisha',dead:'Imekufa',replaced:'Imechukuliwa',empty:'Tupu'};
+let me=null,cat='Zote',CM=null,tick=null,mode='in';
+const api=async(p,m='GET',b)=>{const r=await fetch('/api/'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||'Hitilafu, jaribu tena');return d};
+const gate=t=>`<section class="glass card"><h1>Ingia kwanza</h1><p class="mut">${t}</p><a class="btn" href="#login">Ingia</a></section>`;
+const FEAT=[['⚡','Pair haraka','Weka namba, pata code, umemaliza.'],['💳','Slots kama memory card','Bot ikifa, iondoe na uweke nyingine.'],['🛡️','Ulinzi wa kundi','Antilink, warn, antispam na zaidi.'],['🧠','AI ndani ya bot','Gemini na ChatGPT kwa pamoja.']].map(f=>`<div class="row"><b class="ic">${f[0]}</b><div><b>${f[1]}</b><div class="mut">${f[2]}</div></div></div>`).join('');
+const card=(s,i)=>{const on=s.mine,st=s.status;let a='';
+if(on&&['online','connecting','replaced'].includes(st))a='<button class="btn g" data-a="rs">Restart</button><button class="btn g" data-a="set">Settings</button><button class="btn g" data-a="rm">Ondoa</button>';
+else if(on&&st=='dead')a='<button class="btn g" data-a="rm">Ondoa</button><a class="btn" href="#pair">Weka mpya</a>';
+else if(on&&st=='pairing')a='<button class="btn g" data-a="rm">Ghairi</button>';
+else if(st=='empty')a='<a class="btn" href="#pair">Weka bot</a>';
+return `<div class="glass card" data-id="${s.id}"><div class="row"><b class="ic">💳</b><div style="flex:1"><b>Slot ${i+1}</b><div class="mut">${s.number?esc(s.number):'Tupu, weka bot'}</div></div><i class="dot ${st}"></i></div><div class="mut" style="font-size:13px">${ST[st]||esc(st)}${s.owner?' - '+esc(s.owner):''}${s.reason?'. '+esc(s.reason):''}</div><div class="acts">${a}</div><div class="set"></div></div>`};
+const sh=s=>`<div class="row"><div style="flex:1">Mode</div><button class="chip ${s.mode=='public'?'on':''}" data-m="public">Umma</button><button class="chip ${s.mode=='private'?'on':''}" data-m="private">Binafsi</button></div>`+[['anticall','Anti-call'],['antidelete','Anti-delete'],['statusview','Angalia status kiotomatiki']].map(t=>`<div class="row"><div style="flex:1">${t[1]}</div><button class="sw ${s[t[0]]?'on':''}" data-k="${t[0]}" aria-label="${t[1]}"></button></div>`).join('')+`<div class="row"><input data-p value="${esc(s.prefix)}" maxlength="3" style="width:90px"><button class="btn g" data-sp>Hifadhi prefix</button></div>`;
+const P={
+home:()=>`<section class="glass hero"><div class="mut">Karibu</div><h1>LUQMAN MD CENTER</h1><p class="mut">Pair namba, simamia bot zako za WhatsApp na Telegram, na ubadilishe settings mahali pamoja.</p><div class="strip" id="st"></div><a class="btn" href="#pair">Pair namba</a> <a class="btn g" href="#panel">Fungua panel</a></section><section class="grid"><div class="glass card"><div class="big" id="on">-</div><span class="mut">Bot zilizo online</span></div><div class="glass card"><div class="big" id="cm">-</div><span class="mut">Commands</span></div></section><section class="glass card" style="margin-top:14px"><h2>Ndani ya LUQMAN MD CENTER</h2>${FEAT}</section>`,
+pair:()=>me?`<section class="glass card"><h1>Pair bot</h1><p class="mut">Weka namba ya WhatsApp pamoja na code ya nchi, bila + wala nafasi.</p><input id="num" inputmode="numeric" placeholder="255678716839"><p></p><button class="btn" id="get">Pata code</button><div id="out"></div></section><section class="glass card"><h2>Baada ya kupata code</h2><ol class="steps"><li>Fungua WhatsApp kwenye simu hiyo.</li><li>Nenda Settings, Linked Devices, Link a Device.</li><li>Bonyeza “Link with phone number instead”.</li><li>Weka code uliyopewa ndani ya dakika 4.</li></ol></section>`:gate('Ingia kwanza ili u-pair bot.'),
+commands:()=>`<section class="glass card"><h1>Commands</h1><input id="q" placeholder="Tafuta command, mfano ai au kick"><div class="chips" id="ch"></div><div id="cl"><div class="load"></div></div></section>`,
+panel:()=>me?`<section class="glass card"><h1>Control panel</h1><p class="mut">Karibu ${esc(me.username)}. Kila slot ni kama memory card: bot ikifa, iondoe na uweke nyingine.</p></section><section id="sl"><div class="load"></div></section>${me.role=='owner'?'<section class="glass card" id="ad"></section>':''}`:gate('Ingia ili uone na kudhibiti bot zako.'),
+dev:()=>`<section class="glass card" style="text-align:center"><div class="av">LS</div><h1>LUQMAN SJ</h1><p class="mut">Developer wa LUQMAN X MD na LUQMAN MD CENTER</p></section><section class="glass card"><h2>Mitandao yangu</h2>${SOC.map(s=>`<a class="row lk" href="${s[3]}" target="_blank" rel="noopener"><b class="ic">${s[0]}</b><div><b>${s[1]}</b><div class="mut">${s[2]}</div></div></a>`).join('')}</section><section class="glass card"><h2>Maoni na mawasiliano</h2>${me?'<textarea id="msg" rows="3" maxlength="500" placeholder="Andika maoni yako"></textarea><p></p><button class="btn" id="send">Tuma maoni</button>':'<p class="mut">Ingia ili uweze kuandika maoni.</p><a class="btn" href="#login">Ingia</a>'}<div id="notes"></div></section>`,
+login:()=>me?`<section class="glass card"><h1>Umeingia</h1><p class="mut">${esc(me.username)}${me.role=='owner'?' (owner)':''}</p><button class="btn g" id="out2">Toka</button></section>`:`<section class="glass card"><h1>${mode=='in'?'Ingia':'Jisajili'}</h1><div class="tabs"><button class="chip ${mode=='in'?'on':''}" data-t="in">Ingia</button><button class="chip ${mode=='up'?'on':''}" data-t="up">Jisajili</button></div><input id="u" placeholder="Jina la mtumiaji" autocomplete="username"><p></p><input id="p" type="password" placeholder="Password" autocomplete="${mode=='in'?'current-password':'new-password'}"><p></p><button class="btn" id="go">${mode=='in'?'Ingia':'Fungua akaunti'}</button>${mode=='up'?'<p class="mut">Jina: herufi, namba, _ au . (3-20). Password: angalau herufi 6.</p>':''}</section>`};
+const A={
+home(){api('stats').then(s=>{if(!$('#st'))return;$('#st').innerHTML=s.slots.map((x,i)=>`<span><i class="dot ${x.status}"></i>Slot ${i+1}</span>`).join('');$('#on').textContent=s.online+'/'+s.total;$('#cm').textContent=s.commands}).catch(()=>{})},
+pair(){const g=$('#get');if(!g)return;g.onclick=async()=>{const n=$('#num').value.replace(/\D/g,'');if(n.length<9||n.length>15)return toast('Weka namba sahihi, mfano 255678716839');g.disabled=true;$('#out').innerHTML='<div class="load"></div>';try{const d=await api('slots/pair','POST',{number:n});$('#out').innerHTML=`<div class="code">${esc(d.code)}</div><p class="mut">Weka code hii kwenye WhatsApp sasa. Ukiunganisha, ukurasa huu utakupeleka kwenye panel.</p>`;clearInterval(tick);tick=setInterval(async()=>{try{const s=await api('slots');const x=s.slots.find(q=>q.id==d.slot);if(x&&x.status=='online'){clearInterval(tick);toast('Bot imeunganishwa');location.hash='panel'}else if(x&&x.status=='empty'){clearInterval(tick);$('#out').innerHTML='<p class="bad">Muda wa code umeisha. Jaribu tena.</p>';g.disabled=false}}catch(e){}},3000)}catch(e){$('#out').innerHTML=`<p class="bad">${esc(e.message)}</p>`;g.disabled=false}}},
+commands(){const draw=()=>{const q=$('#q').value.toLowerCase();$('#cl').innerHTML=CM.filter(g=>cat=='Zote'||g.name==cat).map(g=>{const l=g.cmds.filter(c=>c.includes(q));return l.length?`<h2 style="margin-top:12px">${g.icon} ${esc(g.name)}</h2>${l.map(c=>`<span class="cmd">.${esc(c)}</span>`).join('')}`:''}).join('')||'<p class="mut">Hakuna command iliyopatikana.</p>'};
+(CM?Promise.resolve():api('commands').then(d=>{CM=d.groups})).then(()=>{if(!$('#q'))return;$('#ch').innerHTML=['Zote',...CM.map(g=>g.name)].map(k=>`<button class="chip ${k==cat?'on':''}">${esc(k)}</button>`).join('');$('#ch').onclick=e=>{if(e.target.classList.contains('chip')){cat=e.target.textContent;document.querySelectorAll('#ch .chip').forEach(c=>c.classList.toggle('on',c.textContent==cat));draw()}};$('#q').oninput=draw;draw()}).catch(()=>{if($('#cl'))$('#cl').innerHTML='<p class="bad">Imeshindwa kupakia commands.</p>'})},
+panel(){if(!me)return;const load=()=>api('slots').then(d=>{if($('#sl'))$('#sl').innerHTML=d.slots.map(card).join('')}).catch(e=>toast(e.message));load();clearInterval(tick);tick=setInterval(()=>{if(!document.querySelector('.set:not(:empty)'))load()},8000);
+$('#sl').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('[data-id]'),id=c.dataset.id,a=b.dataset.a;try{
+if(a=='rm'){if(!b.dataset.c){b.dataset.c=1;const t=b.textContent;b.textContent='Gusa tena kuthibitisha';setTimeout(()=>{b.dataset.c='';b.textContent=t},3000);return}await api(`slots/${id}/remove`,'POST');toast('Slot imeondolewa');load()}
+if(a=='rs'){toast((await api(`slots/${id}/restart`,'POST')).message)}
+if(a=='set'){const box=c.querySelector('.set');if(box.innerHTML){box.innerHTML='';return}box.innerHTML=sh(await api(`slots/${id}/settings`));box.onclick=async ev=>{const t=ev.target;let body=null;if(t.dataset.m)body={mode:t.dataset.m};if(t.dataset.k)body={[t.dataset.k]:!t.classList.contains('on')};if(t.dataset.sp!==undefined)body={prefix:box.querySelector('[data-p]').value};if(!body)return;try{box.innerHTML=sh(await api(`slots/${id}/settings`,'PUT',body));toast('Imehifadhiwa')}catch(x){toast(x.message)}}}
+}catch(x){toast(x.message)}};
+if(me.role=='owner'){const ad=async()=>{const d=await api('admin');$('#ad').innerHTML=`<h2>Mipangilio ya owner</h2><div class="row"><div style="flex:1">Ruhusu wenye akaunti ku-pair<div class="mut">Watumiaji ${d.users}</div></div><button class="sw ${d.publicPair?'on':''}" data-pp aria-label="Pairing ya umma"></button></div><div class="row"><div style="flex:1">AI ya kwanza</div><button class="chip ${d.aiProvider=='xkiro'?'on':''}" data-ai="xkiro">xKiro</button><button class="chip ${d.aiProvider=='gemini'?'on':''}" data-ai="gemini">Gemini</button><button class="chip ${d.aiProvider=='openai'?'on':''}" data-ai="openai">ChatGPT</button></div>`;$('#ad').onclick=async e=>{const t=e.target;let b=null;if(t.dataset.pp!==undefined)b={publicPair:!t.classList.contains('on')};if(t.dataset.ai)b={aiProvider:t.dataset.ai};if(!b)return;try{await api('admin','PUT',b);toast('Imehifadhiwa');ad()}catch(x){toast(x.message)}}};ad().catch(()=>{})}},
+dev(){const nl=()=>api('comments').then(d=>{const n=$('#notes');if(n)n.innerHTML=d.comments.map(x=>`<div class="note"><b>${esc(x.user)}</b> <span class="mut">${new Date(x.at).toLocaleDateString('sw')}</span><div>${esc(x.msg)}</div>${me&&me.role=='owner'?`<button class="chip" data-d="${esc(x.id)}">Futa</button>`:''}</div>`).join('')||'<p class="mut">Hakuna maoni bado.</p>'}).catch(()=>{});nl();
+$('#notes').onclick=async e=>{const d=e.target.dataset.d;if(d){try{await api('comments/'+d,'DELETE');nl()}catch(x){toast(x.message)}}};
+const s=$('#send');if(s)s.onclick=async()=>{const m=$('#msg').value.trim();if(!m)return toast('Andika maoni kwanza');try{await api('comments','POST',{message:m});$('#msg').value='';toast('Maoni yametumwa');nl()}catch(x){toast(x.message)}}},
+login(){if(me){$('#out2').onclick=async()=>{await api('logout','POST').catch(()=>{});me=null;toast('Umetoka');location.hash='home'};return}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mode=b.dataset.t;render()});
+$('#go').onclick=async()=>{try{const d=await api(mode=='in'?'login':'register','POST',{username:$('#u').value,password:$('#p').value});me=d.user;toast('Karibu '+me.username);location.hash='panel'}catch(x){toast(x.message)}}}};
+const R=['home','pair','commands','panel','dev'],route=()=>{const h=location.hash.slice(1);return P[h]?h:'home'};
+function render(){clearInterval(tick);const r=route(),m=$('#app');m.innerHTML=P[r]();if(A[r])A[r]();document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.r==r));const i=R.indexOf(r),p=$('.pill');p.style.opacity=i<0?0:1;if(i>=0)p.style.transform=`translateX(${i*100}%)`;$('#me').textContent=me?me.username[0].toUpperCase():'👤';scrollTo(0,0);if(!document.startViewTransition){m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}}
+const go=()=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(render):render();
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
+$('#me').onclick=()=>{location.hash='login'};
+$('#th').onclick=()=>{const d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=c=='dark'?'light':'dark';try{localStorage.setItem('lmc_th',d.dataset.theme)}catch(e){}};
+try{const th=localStorage.getItem('lmc_th');if(th)document.documentElement.dataset.theme=th}catch(e){}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')}});
+api('me').then(d=>{me=d.user}).catch(()=>{}).finally(()=>{addEventListener('hashchange',go);render()});
+</script>
+</body>
+</html>
