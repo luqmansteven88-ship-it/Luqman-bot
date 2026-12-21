@@ -2387,25 +2387,36 @@ const EMOJI = {
 const FAIL_RE = /^(Usage|Invalid|Unknown|Could not|Send or reply|Reply to|Max |Animated|Wait|⏳|❌|⛔|⚠️ Make|👥 This)/;
 
 async function runCommand(ctx) {
+  const react = (e) => ctx.sock.sendMessage(ctx.from, { react: { text: e, key: ctx.m.key } }).catch(() => {});
   const c = map.get(ctx.cmd);
   if (!c) {
+    await react('❓');
     if (!ctx.isGroup) await ctx.reply(`❓ Unknown command *${ctx.prefix}${ctx.cmd}*\nType ${ctx.prefix}menu to see all commands.`);
     return;
   }
-  if (c.owner && !ctx.isOwner) return ctx.reply('⛔ Owner only command. You are not allowed to use it.');
-  if (c.group && !ctx.isGroup) return ctx.reply('👥 This command works in groups only.');
+  // react immediately with the command emoji
+  await react(EMOJI[c.names[0]] || '✅');
+  // any reply that is an error/usage message switches the reaction to ❌
+  const origReply = ctx.reply;
+  ctx.reply = (t, extra) => {
+    if (typeof t === 'string' && FAIL_RE.test(t)) react('❌');
+    return origReply(t, extra);
+  };
+
+  if (c.owner && !ctx.isOwner) { await react('⛔'); return origReply('⛔ Owner only command. You are not allowed to use it.'); }
+  if (c.group && !ctx.isGroup) { await react('❌'); return origReply('👥 This command works in groups only.'); }
   if (c.admin || c.botAdmin) {
     let info;
-    try { info = await adminInfo(ctx); }
-    catch (e) { return ctx.reply('❌ Could not read group info: ' + (e.message || 'unknown error')); }
-    if (c.admin && !info.isAdmin && !ctx.isOwner) return ctx.reply('⛔ Only group admins can use this command.');
-    if (c.botAdmin && !info.isBotAdmin) return ctx.reply('⚠️ Make me an admin in this group first, then try again.');
+    try { info = await adminInfo(ctx); } catch (e) { await react('❌'); return origReply('❌ Could not read group info: ' + (e.message || 'unknown error')); }
+    if (c.admin && !info.isAdmin && !ctx.isOwner) { await react('⛔'); return origReply('⛔ Only group admins can use this command.'); }
+    if (c.botAdmin && !info.isBotAdmin) { await react('⚠️'); return origReply('⚠️ Make me an admin in this group first, then try again.'); }
   }
   try {
     await c.run(ctx);
   } catch (e) {
     console.error(`Command ${ctx.cmd} failed:`, e);
-    await ctx.reply(`❌ *${ctx.prefix}${ctx.cmd}* failed: ${e.message || 'unknown error'}\nCheck the format or my permissions and try again.`).catch(() => {});
+    await react('❌');
+    await origReply(`❌ *${ctx.prefix}${ctx.cmd}* failed: ${e.message || 'unknown error'}\nCheck the format or my permissions and try again.`).catch(() => {});
   }
 }
 
@@ -3460,7 +3471,7 @@ async function handle(sock, m) {
   }
   if (!isOwner && settings.banned.includes(num(sender))) return;
   if (settings.autoread && !m.key.fromMe) sock.readMessages([m.key]).catch(() => {});
-  if (settings.autoreact && !m.key.fromMe && Math.random() < 0.10) sock.sendMessage(from, { react: { text: pick(['👍', '❤️', '🔥', '😂', '👏']), key: m.key } }).catch(() => {});
+  if (settings.autoreact && !m.key.fromMe && Math.random() < 0.25) sock.sendMessage(from, { react: { text: pick(['👍', '❤️', '🔥', '😂', '👏']), key: m.key } }).catch(() => {});
 
   const reply = (t, extra = {}) => sock.sendMessage(from, { text: t, ...extra }, { quoted: m });
   const ctx = { sock, m, from, sender, isGroup, isOwner, isMe, myNums, content, contextInfo, settings, prefix: settings.prefix, reply, text: '', args: [], cmd: '' };
